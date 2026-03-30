@@ -1,25 +1,29 @@
 ﻿# Delivery Forge
 
-A hands-on DevOps project focused on fast and safe software delivery. The goal is to take a service from local development to production with strong release controls and clear operational visibility.
+Delivery Forge is a DevOps portfolio project focused on release engineering. It covers the path from commit to production with repeatable infrastructure, gated deployments, and rollback safety.
 
-## What this project covers
-- CI pipelines with quality gates before merge.
-- CD with staged rollouts and rollback paths.
-- Infrastructure as code for repeatable environments.
-- Runtime observability with logs, metrics, and alerts.
+This repo is intended to show that I can own delivery reliability, not just feature implementation.
+
+## Focus
+- CI/CD automation and infrastructure operations
 
 ## Stack
 - GitHub Actions, Terraform, Kubernetes, Helm, Argo CD, Prometheus, Grafana
 
-## Starter structure
-- docs/: Runbooks, deployment strategy, and architecture notes
-- src/: Sample service and app-level configuration
-- tests/: Pipeline and integration checks
-- infra/: IaC, Kubernetes manifests, and Helm charts
-- scripts/: Local setup and release helper scripts
+## What I want this repo to demonstrate
+- Practical CI design with quality gates and fast feedback
+- Progressive delivery and rollback strategies
+- IaC discipline for reproducible environments
 
-## First milestones
-1. Build CI with lint, test, and security scan steps.
-2. Provision baseline infra using Terraform.
-3. Deploy app through GitOps flow and validate rollback.
-4. Add SLO dashboard and alerting policy.
+## Starter structure
+- docs/: Delivery architecture, runbooks, and deployment policy
+- src/: Sample service and deployment configuration
+- tests/: Pipeline and environment verification tests
+- infra/: Terraform modules and Kubernetes manifests
+- scripts/: Local automation and release helpers
+
+## First build plan
+1. Build CI with lint, test, and security checks.
+2. Provision environments with Terraform.
+3. Deploy through GitOps and validate rollback flow.
+4. Define baseline SLOs and alerting rules.
