@@ -1,29 +1,31 @@
 ﻿# Delivery Forge
 
-Delivery Forge is a DevOps portfolio project focused on release engineering. It covers the path from commit to production with repeatable infrastructure, gated deployments, and rollback safety.
+Delivery Forge is a CI/CD and infrastructure project that models how a small service is built, tested, provisioned, and deployed in a repeatable way.
 
-This repo is intended to show that I can own delivery reliability, not just feature implementation.
+## Current scope
+- CI workflow with test and security checks
+- Terraform baseline for environment provisioning
+- Kubernetes deployment manifest with rolling updates
 
-## Focus
-- CI/CD automation and infrastructure operations
+## Tech stack
+- GitHub Actions, Terraform, Kubernetes, Helm patterns, Prometheus/Grafana integration points
 
-## Stack
-- GitHub Actions, Terraform, Kubernetes, Helm, Argo CD, Prometheus, Grafana
+## Repository layout
+- docs/: release process, runbooks, and architecture notes
+- src/service/: sample application
+- .github/workflows/: CI pipeline
+- infra/terraform/: infrastructure as code
+- infra/k8s/: deployment manifests
+- scripts/: release helpers
 
-## What I want this repo to demonstrate
-- Practical CI design with quality gates and fast feedback
-- Progressive delivery and rollback strategies
-- IaC discipline for reproducible environments
+## Quick start
+1. Run the sample API locally from src/service.
+2. Execute CI checks in GitHub Actions.
+3. Apply Terraform in a sandbox environment.
+4. Deploy the app manifest to a local Kubernetes cluster.
 
-## Starter structure
-- docs/: Delivery architecture, runbooks, and deployment policy
-- src/: Sample service and deployment configuration
-- tests/: Pipeline and environment verification tests
-- infra/: Terraform modules and Kubernetes manifests
-- scripts/: Local automation and release helpers
-
-## First build plan
-1. Build CI with lint, test, and security checks.
-2. Provision environments with Terraform.
-3. Deploy through GitOps and validate rollback flow.
-4. Define baseline SLOs and alerting rules.
+## Roadmap
+1. Add canary rollout and automated rollback checks.
+2. Add artifact signing and SBOM generation.
+3. Add alerting and SLO burn-rate dashboards.
+4. Add environment promotion strategy.

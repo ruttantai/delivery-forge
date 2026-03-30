@@ -1,0 +1,36 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delivery-forge-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: delivery-forge-service
+  template:
+    metadata:
+      labels:
+        app: delivery-forge-service
+    spec:
+      containers:
+        - name: api
+          image: delivery-forge-service:0.1.0
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: delivery-forge-service
+spec:
+  selector:
+    app: delivery-forge-service
+  ports:
+    - port: 80
+      targetPort: 8000
